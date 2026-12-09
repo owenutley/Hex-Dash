@@ -14,24 +14,34 @@
 
     <div class="splash-card">
       <div class="logo-container">
-        <canvas id="hex-canvas" width="160" height="160"></canvas>
+        <canvas id="hex-canvas" width="130" height="130"></canvas>
       </div>
 
       <div class="content">
         <h1 class="title">HEX DOWN</h1>
         <p class="tagline">6-Direction Sliding Puzzle</p>
-        <div class="feature-pills">
-          <span class="pill">⬡ 6 Movement Directions</span>
-          <span class="pill">★ Par Challenges</span>
-        </div>
       </div>
 
-      <button class="start-button" id="start-button">
-        <span>PLAY NOW</span>
-        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 5v14l11-7z"/>
-        </svg>
-      </button>
+      <!-- Game Mode Selection Menu -->
+      <div class="mode-menu">
+        <button class="mode-card campaign-card" id="btn-campaign" type="button">
+          <div class="mode-icon-box">🏆</div>
+          <div class="mode-info">
+            <span class="mode-title">Campaign Mode</span>
+            <span class="mode-desc">10 Handcrafted Stages • Par Goals</span>
+          </div>
+          <div class="mode-arrow">▶</div>
+        </button>
+
+        <button class="mode-card endless-card" id="btn-endless" type="button">
+          <div class="mode-icon-box">♾️</div>
+          <div class="mode-info">
+            <span class="mode-title">Endless Mode</span>
+            <span class="mode-desc">Infinite 9-Wide Procedural Puzzles</span>
+          </div>
+          <div class="mode-arrow">▶</div>
+        </button>
+      </div>
     </div>
 
     <footer class="footer">

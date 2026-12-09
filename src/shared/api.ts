@@ -1,18 +1,34 @@
 export type InitResponse = {
-  type: "init";
+  type: 'init';
   postId: string;
-  count: number;
   username: string;
+  campaignStars: number;
+  endlessStreak: number;
 };
 
-export type IncrementResponse = {
-  type: "increment";
-  postId: string;
-  count: number;
+export type LeaderboardEntry = {
+  rank: number;
+  username: string;
+  score: number;
 };
 
-export type DecrementResponse = {
-  type: "decrement";
-  postId: string;
-  count: number;
+export type LeaderboardResponse = {
+  endless: LeaderboardEntry[];
+  campaign: LeaderboardEntry[];
+  userRank?: {
+    endlessRank: number;
+    campaignRank: number;
+  };
+};
+
+export type SubmitScoreRequest = {
+  mode: 'endless' | 'campaign';
+  score: number;
+};
+
+export type SubmitScoreResponse = {
+  success: boolean;
+  mode: 'endless' | 'campaign';
+  score: number;
+  rank: number;
 };

@@ -1,11 +1,30 @@
 import { requestExpandedMode, navigateTo } from '@devvit/web/client';
 
-const startButton = document.getElementById('start-button') as HTMLButtonElement | null;
+const btnCampaign = document.getElementById('btn-campaign') as HTMLButtonElement | null;
+const btnEndless = document.getElementById('btn-endless') as HTMLButtonElement | null;
 const docsLink = document.getElementById('docs-link') as HTMLDivElement | null;
 const playtestLink = document.getElementById('playtest-link') as HTMLDivElement | null;
 
-if (startButton) {
-  startButton.addEventListener('click', (e) => {
+if (btnCampaign) {
+  btnCampaign.addEventListener('click', (e) => {
+    try {
+      localStorage.setItem('hex_mode', 'campaign');
+      sessionStorage.setItem('hex_mode', 'campaign');
+    } catch {
+      // Ignore storage errors
+    }
+    requestExpandedMode(e, 'game');
+  });
+}
+
+if (btnEndless) {
+  btnEndless.addEventListener('click', (e) => {
+    try {
+      localStorage.setItem('hex_mode', 'endless');
+      sessionStorage.setItem('hex_mode', 'endless');
+    } catch {
+      // Ignore storage errors
+    }
     requestExpandedMode(e, 'game');
   });
 }
@@ -69,7 +88,7 @@ if (canvas) {
         ctx,
         centerX,
         centerY,
-        64,
+        52,
         angle,
         'rgba(30, 41, 59, 0.6)',
         'rgba(56, 189, 248, 0.5)',
@@ -81,7 +100,7 @@ if (canvas) {
         ctx,
         centerX,
         centerY,
-        48,
+        38,
         -angle * 0.8,
         'rgba(2, 132, 199, 0.85)',
         '#38bdf8',
@@ -93,7 +112,7 @@ if (canvas) {
         ctx,
         centerX,
         centerY,
-        28,
+        22,
         angle * 1.2,
         '#38bdf8',
         '#ffffff',

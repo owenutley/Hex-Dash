@@ -39,9 +39,9 @@ export class GameOver extends Scene {
       this.updateLayout(width, height);
     });
 
-    // Return to Main Menu on tap / click
+    // Restart Game on tap / click
     this.input.once('pointerdown', () => {
-      this.scene.start('MainMenu');
+      this.scene.start('Game');
     });
   }
 
